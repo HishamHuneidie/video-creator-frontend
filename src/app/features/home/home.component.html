@@ -1,0 +1,56 @@
+<main id="main-content" tabindex="-1">
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">Foundation console · {{ runtime.config().environment }}</p>
+    <h1 id="page-title">Video AI Factory</h1>
+    <p class="lede">
+      Plataforma base preparada para convertir fuentes y conocimiento en producciones audiovisuales
+      trazables.
+    </p>
+
+    <div class="status-card" aria-live="polite" aria-atomic="true">
+      @switch (state()) {
+        @case ('loading') {
+          <span class="status-dot pending" aria-hidden="true"></span>
+          <div>
+            <strong>Comprobando la plataforma</strong>
+            <p>Consultando el readiness del backend.</p>
+          </div>
+        }
+        @case ('ready') {
+          <span class="status-dot ready" aria-hidden="true"></span>
+          <div>
+            <strong>Plataforma disponible</strong>
+            <p>API {{ status()?.version }} · servicios {{ status()?.status }}</p>
+          </div>
+        }
+        @case ('unavailable') {
+          <span class="status-dot failed" aria-hidden="true"></span>
+          <div>
+            <strong>Backend no disponible</strong>
+            <p>{{ error() }}</p>
+            <button type="button" (click)="refresh()">Reintentar</button>
+          </div>
+        }
+      }
+    </div>
+  </section>
+
+  <section class="foundation-grid" aria-labelledby="foundation-title">
+    <h2 id="foundation-title">Fundaciones activas</h2>
+    <article>
+      <span>01</span>
+      <h3>NestJS + Angular</h3>
+      <p>Contratos estrictos, routing lazy y errores uniformes.</p>
+    </article>
+    <article>
+      <span>02</span>
+      <h3>Datos asíncronos</h3>
+      <p>PostgreSQL, BullMQ/Redis y objetos privados S3.</p>
+    </article>
+    <article>
+      <span>03</span>
+      <h3>Operación observable</h3>
+      <p>Correlación, métricas, healthchecks y logs estructurados.</p>
+    </article>
+  </section>
+</main>
